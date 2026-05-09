@@ -94,10 +94,3 @@ def make_order(price: float, size: float, side: str, token_id: str, max_slippage
     logger.critical(f"🛑 Failed to place order after {config.MAX_RETRY_ATTEMPTS} attempts.")
     send_notification(f"🛑 *CRITICAL ERROR: Order Failed!*\n\nFailed to place {side} order for {size} units after {config.MAX_RETRY_ATTEMPTS} attempts.")
     return None
-
-if __name__ == "__main__":
-    # Test order call
-    try:
-        make_order(price=0.071, size=14.1, side=BUY, token_id='27745789011483877770092220164639878505910623464021791529418856008078952259643')
-    except Exception as e:
-        print(f"Test run caught error: {e}")
