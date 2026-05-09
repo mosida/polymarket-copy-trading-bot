@@ -65,7 +65,7 @@ def fetch_activities(user_address: str, limit: int = 500, offset: int = 0):
         "offset": str(offset),
         "sortBy": "TIMESTAMP",
         "sortDirection": "DESC",
-    })
+    }, timeout=10)
 
     data = resp.json()
     db_activities = [transform_activity_to_db_format(activity) for activity in data]
